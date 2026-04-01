@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block title %}About Us{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+  <h2 class="mb-3">About Us</h2>
+  <p>Welcome to HealthFirst Hospital, where compassion meets innovation. With a legacy of excellence in patient care, we have been proudly serving the community with cutting-edge medical services and a compassionate approach.</p>
+
+  <h4>Our Mission</h4>
+  <p>To deliver world-class healthcare with a focus on safety, compassion, and innovation.</p>
+
+  <h4>Our Vision</h4>
+  <p>To be a leading healthcare provider known for quality, technology, and personalized care.</p>
+
+  <h4>Our Values</h4>
+  <ul>
+    <li>Compassionate Care</li>
+    <li>Integrity</li>
+    <li>Innovation</li>
+    <li>Excellence</li>
+    <li>Patient-Centered Approach</li>
+  </ul>
+
+  <h4>Departments</h4>
+  <p>We provide specialized care in the following departments:</p>
+  <ul>
+    {% for department in departments %}
+      <li>{{ department.dept_name }}</li>
+    {% endfor %}
+  </ul>
+
+  <h4>Contact</h4>
+  <p>Email: <a href="mailto:contact@hospital.com">contact@hospital.com</a> | Phone: <a href="tel:+1234567890">123-456-7890</a></p>
+</div>
+{% endblock %}
+

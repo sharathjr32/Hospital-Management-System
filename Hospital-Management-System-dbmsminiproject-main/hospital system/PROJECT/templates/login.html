@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Login
+{% endblock title %}
+
+{% block body %}
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+
+      <!-- Flash Messages -->
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, message in messages %}
+            <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+              {{ message }}
+              <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      <!-- Login Card -->
+      <div class="card shadow-sm">
+        <div class="card-header bg-dark text-white text-center">
+          <h4>Login</h4>
+        </div>
+        <div class="card-body">
+          <form action="{{ url_for('login') }}" method="POST" novalidate>
+
+            <!-- Email Field -->
+            <div class="form-group mb-3">
+              <label for="email">Email address</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+                <input type="email" class="form-control" id="email" name="email" placeholder="Enter email" required>
+              </div>
+            </div>
+
+            <!-- Password Field -->
+            <div class="form-group mb-4">
+              <label for="password">Password</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                <input type="password" class="form-control" id="password" name="password" placeholder="Enter password" required>
+              </div>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="btn btn-dark w-100">Login</button>
+          </form>
+
+          <!-- Signup Link -->
+          <div class="text-center mt-3">
+            <small>Not a user? <a href="{{ url_for('signup') }}">Signup here</a></small>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Font Awesome for icons -->
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+{% endblock body %}

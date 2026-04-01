@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Contact Us
+{% endblock title %}
+
+{% block body %}
+<div class="container mt-4">
+  <h1>Contact Us</h1>
+  <p>You can reach us at: <strong>contact@hospital.com</strong></p>
+  <p>Phone: <strong>+1-800-123-4567</strong></p>
+
+  <hr>
+
+  <h4 class="mt-4">Our Doctors</h4>
+  <p>Below is a list of doctors available at our hospital along with their contact information:</p>
+
+  <table class="table table-bordered table-striped">
+  <thead class="thead-dark">
+    <tr>
+      <th>ID</th>
+      <th>Email</th>
+      <th>Name</th>
+      <th>Department</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% if doctors %}
+      {% for doctor in doctors %}
+        <tr>
+          <td>{{ doctor.doctor_id }}</td>  {# doctor_id #}
+          <td>{{ doctor.email }}</td>  {# email #}
+          <td>{{ doctor.doctorname }}</td>  {# doctorname #}
+          <td>
+            {% if doctor.department %}
+              {{ doctor.department.dept_name }}  {# dept_name #}
+            {% else %}
+              No Department Assigned
+            {% endif %}
+          </td>  {# dept_name #}
+        </tr>
+      {% endfor %}
+    {% else %}
+      <tr>
+        <td colspan="4" class="text-center">No doctors found</td>
+      </tr>
+    {% endif %}
+  </tbody>
+</table>
+
+</div>
+{% endblock %}

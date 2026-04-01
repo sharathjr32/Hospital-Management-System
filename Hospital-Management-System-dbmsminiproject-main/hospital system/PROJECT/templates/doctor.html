@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Our Doctors
+{% endblock %}
+
+{% block body %}
+
+<div class="container mt-4">
+
+<h2 class="text-center mb-4">Hospital Doctors</h2>
+
+<p class="text-center text-muted">
+Below is the list of doctors available in our hospital along with their departments.
+</p>
+
+{% if doctors %}
+
+<div class="table-responsive">
+
+<table class="table table-bordered table-striped table-hover">
+
+<thead class="thead-dark">
+<tr>
+<th>ID</th>
+<th>Email</th>
+<th>Name</th>
+<th>Department</th>
+</tr>
+</thead>
+
+<tbody>
+
+{% for doctor in doctors %}
+
+<tr>
+<td>{{ doctor.doctor_id }}</td>
+<td>{{ doctor.email }}</td>
+<td>{{ doctor.doctorname }}</td>
+<td>{{ doctor.department.dept_name }}</td>
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+{% else %}
+
+<p class="text-center text-muted">
+No doctors available at the moment.
+</p>
+
+{% endif %}
+
+</div>
+
+{% endblock %}

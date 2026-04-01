@@ -1,0 +1,114 @@
+/* Ensure the table spans the full available width */
+.table-container {
+    width: 100%; /* Make sure it uses the full available width */
+    overflow-x: auto; /* Allow horizontal scrolling when necessary */
+    margin-bottom: 30px; /* Added margin for spacing */
+}
+
+/* Table Styling */
+.table {
+    width: 100%; /* Ensure the table takes up full width */
+    table-layout: auto; /* Let the table expand to fit content, instead of being fixed */
+    border-collapse: collapse; /* Collapse table borders to avoid spacing issues */
+    margin-top: 30px; /* Space above the table */
+}
+
+/* Styling for table cells and headings */
+.table td, .table th {
+    text-align: left; /* Align text to the left for clarity */
+    padding: 10px; /* Add some space between text and border */
+    word-wrap: break-word; /* Allow long words to break to the next line if needed */
+    white-space: normal; /* Allow wrapping of content in cells */
+}
+
+/* Ensure the Actions column doesn't overflow or wrap */
+.table .actions {
+    white-space: nowrap; /* Prevent text or actions from wrapping */
+    overflow: hidden; /* Hide overflow if there's too much content */
+    text-align: center; /* Align buttons to the center */
+}
+
+/* Styling for action buttons (Edit/Delete) */
+.table .actions button {
+    min-width: 100px; /* Minimum width for the button */
+    padding: 5px 10px;
+    font-size: 16px;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+    margin: 0 5px; /* Added space between buttons */
+}
+
+/* Button Styling for action buttons */
+.table .actions button:hover {
+    background-color: #63d471; /* Make buttons visually distinct on hover */
+    color: white;
+}
+
+/* Ensure form inputs are consistent with the rest of the design */
+input, select {
+    width: 100%; /* Full width */
+    max-width: 300px; /* Restrict to 300px for larger screens */
+    border: none;
+    border-bottom: 2px solid green;
+    outline: none;
+    font-size: 18px;
+    margin-bottom: 15px; /* Add some margin for better spacing */
+    padding: 10px; /* Add padding for better usability */
+    font-family: 'Itim', cursive;
+}
+
+/* Hover effects for input fields */
+input:hover, select:hover {
+    background-color: ghostwhite;
+}
+
+/* Button Styling for #btn */
+#btn {
+    background-color: #63d471;
+    background-image: linear-gradient(315deg, #63d471 0%, #233329 74%);
+    border-radius: 15px;
+    border: none;
+    width: 100%; /* Full width button */
+    max-width: 300px; /* Restrict width */
+    padding: 10px;
+    color: white;
+    font-size: 18px;
+}
+
+#btn:hover {
+    background-color: white;
+    color: #63d471;
+    transition: background-color 0.3s ease;
+}
+
+/* Adding responsiveness */
+@media (max-width: 768px) {
+    .table {
+        font-size: 14px; /* Reduce font size for smaller screens */
+    }
+
+    .table td, .table th {
+        padding: 8px; /* Reduce padding for smaller screens */
+    }
+
+    /* Ensure action buttons fit well on smaller screens */
+    .table .actions button {
+        width: 100%; /* Make action buttons full width on smaller screens */
+        margin: 5px 0; /* Adjust margins for buttons */
+    }
+
+    /* Ensure input fields and buttons are full-width on smaller screens */
+    input, select, #btn {
+        width: 100%;
+    }
+
+    /* Adjust form title and label sizes for smaller screens */
+    .section-title {
+        font-size: 28px;
+    }
+
+    label {
+        font-size: 16px;
+    }
+}

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Patient Details{% endblock %}
+
+{% block body %}
+<h2 class="mb-4">All Patients</h2>
+<table class="table table-bordered table-striped">
+  <thead class="thead-dark">
+    <tr>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Gender</th>
+      <th>Disease</th>
+      <th>Department</th>
+      <th>Date</th>
+      <th>Time</th>
+      <th>Slot</th>
+      <th>Phone</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for patient in patients %}
+    <tr>
+      <td>{{ patient.name }}</td>
+      <td>{{ patient.email }}</td>
+      <td>{{ patient.gender }}</td>
+      <td>{{ patient.disease }}</td>
+      <td>{{ patient.dept.dept_name }}</td>
+      <td>{{ patient.date }}</td>
+      <td>{{ patient.time }}</td>
+      <td>{{ patient.slot }}</td>
+      <td>{{ patient.phone_number }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

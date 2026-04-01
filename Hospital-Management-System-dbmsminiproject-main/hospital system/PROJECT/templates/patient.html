@@ -1,0 +1,134 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Patients Booking
+{% endblock title %}
+
+{% block body %}
+<div class="container mt-4">
+  <div class="row justify-content-center">
+
+    <!-- Doctors Card -->
+    <div class="col-md-4 mb-4">
+      <div class="card shadow-sm">
+        <img src="static/images/doc.jpg" class="card-img-top" alt="Hospital Doctors">
+        <div class="card-body">
+          <h5 class="card-title">Hospital Doctors</h5>
+          <p class="card-text">List of available departments and contact details.</p>
+        </div>
+        <ul class="list-group list-group-flush">
+          {% for department in departments %}
+            <li class="list-group-item">
+              <strong>{{ department.dept_name }}</strong>
+              {% if department.doctors %}
+                – {{ department.doctors[0].doctorname }}
+              {% else %}
+                – No doctor assigned
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+        
+        <div class="card-body text-center">
+          <a href="/contact" class="card-link">Contact Us</a>
+          <a href="/about" class="card-link">About Us</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Booking Form -->
+    <div class="col-md-6">
+      <div class="card shadow">
+        <div class="card-header bg-dark text-white text-center">
+          <h5>Book Your Appointment Slot</h5>
+        </div>
+        <div class="card-body">
+
+          <!-- Flash Messages -->
+          {% with messages=get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+              {% for category, message in messages %}
+                <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                  {{ message }}
+                  <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                  </button>
+                </div>
+              {% endfor %}
+            {% endif %}
+          {% endwith %}
+
+          <!-- Booking Form -->
+          <form action="/patients" method="post">
+
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" class="form-control" id="email" name="email" value="{{ current_user.email or '' }}" required>
+            </div>
+
+            <div class="form-group">
+              <label for="name">Full Name</label>
+              <input type="text" class="form-control" id="name" name="name" placeholder="Full Name" required>
+            </div>
+
+            <div class="form-group">
+              <label for="gender">Gender</label>
+              <select class="form-control" id="gender" name="gender" required>
+                <option disabled selected value>-- Select Gender --</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Others">Others</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="slot">Slot</label>
+              <select class="form-control" id="slot" name="slot" required>
+                <option disabled selected value>-- Select Slot --</option>
+                <option value="morning">Morning</option>
+                <option value="evening">Evening</option>
+                <option value="night">Night</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="time">Time</label>
+              <input type="time" class="form-control" name="time" required>
+            </div>
+
+            <div class="form-group">
+              <label for="date">Date</label>
+              <input type="date" class="form-control" name="date" required>
+            </div>
+
+            <div class="form-group">
+              <label for="disease">Disease</label>
+              <input type="text" class="form-control" id="disease" name="disease" placeholder="Describe Symptoms / Disease" required>
+            </div>
+
+            <!-- Fixed the issue here by using dept_id -->
+            <div class="form-group">
+              <label for="dept_id">Doctor Department</label>
+              <select class="form-control" id="dept_id" name="dept_id" required>
+                <option disabled selected value>-- Select Department --</option>
+                {% for department in departments %}
+                  <option value="{{ department.dept_id }}">{{ department.dept_name }}</option>
+                {% endfor %}
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="number">Phone Number</label>
+              <input type="tel" class="form-control" id="number" name="number" pattern="[0-9]{10}" placeholder="10-digit phone number" required>
+            </div>
+
+            <button type="submit" class="btn btn-dark btn-block">Book Appointment</button>
+          </form>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock body %}

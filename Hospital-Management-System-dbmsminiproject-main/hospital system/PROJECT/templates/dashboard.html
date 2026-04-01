@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}
+Doctor Dashboard
+{% endblock %}
+
+{% block body %}
+
+<div class="container mt-4">
+
+<h2 class="text-center mb-4">Doctor Dashboard</h2>
+
+<div class="row text-center">
+
+    <div class="col-md-6">
+        <div class="card text-white bg-primary mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Total Patients</h5>
+                <h2>{{ total_patients }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card text-white bg-success mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Today's Bookings</h5>
+                <h2>{{ today_bookings }}</h2>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+<h4 class="mt-4">Department Statistics</h4>
+
+<div class="table-responsive">
+
+<table class="table table-bordered table-striped">
+
+<thead class="thead-dark">
+<tr>
+<th>Department</th>
+<th>Total Patients</th>
+</tr>
+</thead>
+
+<tbody>
+
+{% for dept, count in dept_stats %}
+
+<tr>
+<td>{{ dept }}</td>
+<td>{{ count }}</td>
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+{% endblock %}
